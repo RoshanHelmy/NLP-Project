@@ -1,4 +1,4 @@
-## First-stage retrieval (member 2: [your name])
+## First-stage retrieval (member 2: [Roshan])
 
 **Setup.** Python [version]; `pip install -r requirements.txt`.
 **Data.** `hf download DataScience-UIBK/RETECO-SemEval2027 --repo-type dataset --local-dir reteco_data` (v1.1, about 3.2 GB).
