@@ -1,0 +1,37 @@
+{
+  "args": {
+    "data": "/content/reteco_data",
+    "subtrack": "1a",
+    "split": "dev",
+    "run": "/content/drive/MyDrive/reteco/runs/dev/fs_base_dev_*.trec",
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "topk": 100,
+    "mode": "max",
+    "chunk_words": 200,
+    "chunk_stride": 100,
+    "max_chunks": 4,
+    "query_words": 200,
+    "history_words": 120,
+    "batch_size": 64,
+    "domains": [
+      "iota"
+    ],
+    "max_queries": null,
+    "out": "results/second_stage",
+    "tag": "smoke"
+  },
+  "stage1": {
+    "ndcg10_macro": 0.6119829408248628,
+    "per_domain": {
+      "iota": 0.6119829408248628
+    },
+    "n_queries": 3
+  },
+  "reranked": {
+    "ndcg10_macro": 0.6488781174684345,
+    "per_domain": {
+      "iota": 0.6488781174684345
+    },
+    "n_queries": 3
+  }
+}
