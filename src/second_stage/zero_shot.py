@@ -33,7 +33,7 @@ def score_docs(model, query, docs, args):
     """docs: list of (doc_id, text). Returns list of (doc_id, score)."""
     pairs, owner = [], []
     for j, (_, text) in enumerate(docs):
-        chunks = [text] if args.mode == "first" else chunk_text(
+        chunks = [text[:4000]] if args.mode == "first" else chunk_text(
             text, args.chunk_words, args.chunk_stride, args.max_chunks)
         for c in chunks:
             pairs.append((query, c))

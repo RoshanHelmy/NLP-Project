@@ -96,7 +96,7 @@ def load_docs(data_dir, subtrack, domain, needed):
     for r in read_jsonl(os.path.join(data_dir, track, domain, "documents.jsonl")):
         k = r.get("id", r.get("doc_id"))
         if k in needed:
-            docs[k] = clean(r["content"])
+            docs[k] = clean(str(r["content"])[:50000])
     return docs
 
 
