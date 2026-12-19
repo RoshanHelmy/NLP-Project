@@ -38,6 +38,9 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--log", default="results/first_stage/script_runs.jsonl")
     ap.add_argument("--trec-dir", default=None, help="write the hybrid run per domain here")
+    ap.add_argument("--queries", default=None, help="json qid->text overriding the query text")
+    ap.add_argument("--qtag", default="", help="suffix for the BM25 cache name when --queries is used")
+    ap.add_argument("--per-query-out", default=None, help="write per-query nDCG@10 json")
     a = ap.parse_args()
 
     doms = a.domains or sorted(p.name for p in (Path(a.data) / "track1_tempo").iterdir() if p.is_dir())
@@ -46,9 +49,13 @@ def main():
     model = R.load_encoder(a.model) if need_dense else None
     enc_tag = Path(a.model).name
     rows = {m: {} for m in a.methods}
+    pq = {}
+    qmap = json.load(open(a.queries)) if a.queries else None
 
     for dom in doms:
         ids, texts, qids, qtexts, qrels = load_domain(a.data, dom, a.split, strip_html=True)
+        if qmap is not None:
+            qtexts = [qmap.get(q, t) for q, t in zip(qids, qtexts)]
         if holdout is not None:
             keep = set(holdout.get(dom, []))
             qrels = {q: r for q, r in qrels.items() if q in keep}
@@ -56,19 +63,25 @@ def main():
                 continue
         runs = {}
         if "bm25" in a.methods or "hybrid" in a.methods:
-            runs["bm25"] = R.bm25_cached(ids, texts, qids, qtexts, a.cache_dir, f"{a.split}_{dom}")
+            runs["bm25"] = R.bm25_cached(ids, texts, qids, qtexts, a.cache_dir, f"{a.split}_{dom}{a.qtag}")
         if need_dense:
             runs["dense"] = R.dense_run(model, ids, texts, qids, qtexts, a.cache_dir, enc_tag)
         if "hybrid" in a.methods:
             runs["hybrid"] = R.rrf([runs["bm25"], runs["dense"]], [1.0, a.w_dense], depth=1000)
         for m in a.methods:
             rows[m][dom] = metrics(runs[m], qrels)
+            for q in qrels:
+                if q in runs[m]:
+                    pq.setdefault(m, {})[q] = ndcg10({q: runs[m][q]}, {q: qrels[q]})
             print(f"{m:7s} {dom:10s} {rows[m][dom]}  (n_q={len(qrels)})", flush=True)
         if a.trec_dir and "hybrid" in runs:
             os.makedirs(a.trec_dir, exist_ok=True)
             write_trec(runs["hybrid"], f"{a.trec_dir}/{a.tag}_{a.split}_{dom}.trec", a.tag)
         del runs
 
+    if a.per_query_out:
+        os.makedirs(os.path.dirname(a.per_query_out) or ".", exist_ok=True)
+        json.dump(pq, open(a.per_query_out, "w"))
     summary = {}
     for m in a.methods:
         macro = {k: round(float(np.mean([r[k] for r in rows[m].values()])), 4)
