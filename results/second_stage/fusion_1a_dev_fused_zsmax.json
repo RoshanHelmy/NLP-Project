@@ -1,0 +1,27 @@
+{
+  "args": {
+    "data": "/content/reteco_data",
+    "subtrack": "1a",
+    "split": "dev",
+    "stage1": "/content/drive/MyDrive/reteco/runs/dev/fs_base_dev_*.trec",
+    "rerank": "results/second_stage/run_1a_dev_zs_max.trec",
+    "topk": 100,
+    "alpha": 0.5,
+    "out": "results/second_stage",
+    "tag": "fused_zsmax"
+  },
+  "sweep": {
+    "0.0": 0.3085461448141315,
+    "0.1": 0.3146902927200634,
+    "0.2": 0.32227381525066945,
+    "0.3": 0.3288198282960431,
+    "0.4": 0.32908374412419344,
+    "0.5": 0.33345145401931287,
+    "0.6": 0.33162732712591425,
+    "0.7": 0.3232703901730888,
+    "0.8": 0.3123495277390479,
+    "0.9": 0.2959961057213642,
+    "1.0": 0.27736948166494385
+  },
+  "best_alpha": 0.5
+}

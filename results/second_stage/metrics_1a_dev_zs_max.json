@@ -1,0 +1,59 @@
+{
+  "args": {
+    "data": "/content/reteco_data",
+    "subtrack": "1a",
+    "split": "dev",
+    "run": "/content/drive/MyDrive/reteco/runs/dev/fs_base_dev_*.trec",
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "topk": 100,
+    "mode": "max",
+    "chunk_words": 200,
+    "chunk_stride": 100,
+    "max_chunks": 4,
+    "query_words": 200,
+    "history_words": 120,
+    "batch_size": 64,
+    "domains": null,
+    "max_queries": null,
+    "out": "results/second_stage",
+    "tag": "zs_max"
+  },
+  "stage1": {
+    "ndcg10_macro": 0.3085461448141315,
+    "per_domain": {
+      "bitcoin": 0.1965920572579013,
+      "cardano": 0.3513616512751031,
+      "economics": 0.22091931801971793,
+      "genealogy": 0.3432638640015313,
+      "history": 0.3007651458110753,
+      "hsm": 0.3572358765604923,
+      "iota": 0.6119829408248628,
+      "law": 0.22631190897916056,
+      "monero": 0.19562458506407077,
+      "politics": 0.45228460829342454,
+      "quant": 0.09983858610176873,
+      "travel": 0.2614596628148561,
+      "workplace": 0.3934596775797454
+    },
+    "n_queries": 519
+  },
+  "reranked": {
+    "ndcg10_macro": 0.27736948166494385,
+    "per_domain": {
+      "bitcoin": 0.1557089791623745,
+      "cardano": 0.2006325389592545,
+      "economics": 0.14636467402128187,
+      "genealogy": 0.27124718065902736,
+      "history": 0.2672549517652739,
+      "hsm": 0.3100354935752536,
+      "iota": 0.6488781174684345,
+      "law": 0.3861272324559518,
+      "monero": 0.17017393156777813,
+      "politics": 0.37598055878273917,
+      "quant": 0.12541121142087644,
+      "travel": 0.1920618951686288,
+      "workplace": 0.35592649663739534
+    },
+    "n_queries": 519
+  }
+}
