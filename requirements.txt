@@ -1,5 +1,28 @@
+# RETECO 1a, Team Error List (02-24-03403)
+# Python 3.10 or newer. The dense encoder and reranker steps need an NVIDIA GPU (CUDA);
+# BM25 and TF-IDF run on CPU only.
+#
+# Install:  pip install -r requirements.txt
+# Do not install the organizers' "pytrec_eval" next to "pytrec-eval-terrier" (same module name).
+#
+# bm25s, PyStemmer, pytrec-eval-terrier, sentence-transformers, huggingface_hub and torch are the
+# versions printed in the run notebooks. numpy and scikit-learn match the local baseline runs.
+# transformers, tqdm and pandas were not recorded in the notebooks; they are pinned to the versions
+# pip resolves together with the packages above.
+
+# lexical retrieval and baselines
 bm25s==0.3.16
-numpy==2.5.5
 PyStemmer==3.1.0
-pytrec_eval==0.5
+numpy==2.5.5
 scikit-learn==1.9.1
+pytrec-eval-terrier==0.5.11
+
+# dense retrieval and reranking
+torch==2.14.1
+sentence-transformers==5.7.0
+transformers==5.24.1
+huggingface_hub==1.33.0
+tqdm==4.70.2
+
+# only used by second_stage_clean_final.ipynb
+pandas==3.1.2

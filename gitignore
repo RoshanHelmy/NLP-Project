@@ -1,0 +1,9 @@
+.venv/
+reteco_data/
+baselines/
+outputs/
+cache/
+runs/
+ft/
+__pycache__/
+*.trec
