@@ -3,4 +3,8 @@ reteco_data/
 baselines/
 outputs/
 __pycache__/
-*.trec
+*.trecreteco_data/
+outputs/
+*.pkl
+.ipynb_checkpoints/
+__pycache__/
