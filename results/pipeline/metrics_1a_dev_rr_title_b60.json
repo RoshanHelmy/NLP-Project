@@ -1,0 +1,60 @@
+{
+  "args": {
+    "data": "/content/reteco_data",
+    "subtrack": "1a",
+    "split": "dev",
+    "run": "results/pipeline/s1/fs_A5_s43_dev_*.trec",
+    "model": "/content/drive/MyDrive/reteco_outputs/rr/title_b60",
+    "topk": 100,
+    "mode": "first",
+    "chunk_words": 200,
+    "chunk_stride": 100,
+    "max_chunks": 4,
+    "query_words": 128,
+    "history_words": 120,
+    "batch_size": 64,
+    "domains": null,
+    "max_queries": null,
+    "out": "results/pipeline",
+    "tag": "rr_title_b60",
+    "queries": "results/query_handling/rr_queries_dev_title_b60.json"
+  },
+  "stage1": {
+    "ndcg10_macro": 0.3395898219808541,
+    "per_domain": {
+      "bitcoin": 0.1835234154347118,
+      "cardano": 0.27237632391909117,
+      "economics": 0.2879223956003735,
+      "genealogy": 0.4779277657878941,
+      "history": 0.32940846831492626,
+      "hsm": 0.3572358765604923,
+      "iota": 0.6223831043346597,
+      "law": 0.31371172521557983,
+      "monero": 0.22213270926373932,
+      "politics": 0.4797357813081442,
+      "quant": 0.14647982363403164,
+      "travel": 0.30872002655204367,
+      "workplace": 0.413110269825415
+    },
+    "n_queries": 519
+  },
+  "reranked": {
+    "ndcg10_macro": 0.2549579280582304,
+    "per_domain": {
+      "bitcoin": 0.13188678141878704,
+      "cardano": 0.21737667356829618,
+      "economics": 0.15801134584106702,
+      "genealogy": 0.3169539226055252,
+      "history": 0.20938191350392119,
+      "hsm": 0.3974942446654855,
+      "iota": 0.4765786123513753,
+      "law": 0.1184035449290035,
+      "monero": 0.1758647346742039,
+      "politics": 0.3475238087741889,
+      "quant": 0.10602585398073691,
+      "travel": 0.18067585649863258,
+      "workplace": 0.4782757719457726
+    },
+    "n_queries": 519
+  }
+}

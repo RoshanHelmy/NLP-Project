@@ -65,7 +65,9 @@ def main():
     ap.add_argument("--max-queries", type=int, default=None, help="per domain (smoke test)")
     ap.add_argument("--out", default="results/second_stage")
     ap.add_argument("--tag", default="zs")
+    ap.add_argument("--queries", default=None, help="json qid->text overriding get_query")
     args = ap.parse_args()
+    qmap = json.load(open(args.queries)) if args.queries else None
 
     from sentence_transformers import CrossEncoder
     import torch
@@ -93,7 +95,8 @@ def main():
         for q in tqdm(qids, desc=dom):
             cands = [(d, docs[d]) for d, _ in stage1[q] if d in docs]
             missing += len(stage1[q]) - len(cands)
-            qtext = get_query(topics[q], args.query_words, args.history_words)
+            qtext = (" ".join(qmap[q].split()[:args.query_words]) if qmap and q in qmap
+                     else get_query(topics[q], args.query_words, args.history_words))
             reranked[q] = score_docs(model, qtext, cands, args)
     if missing:
         print(f"[warn] {missing} candidate ids were not found in the corpus "
